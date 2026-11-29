@@ -201,7 +201,7 @@
                 <button type="button" @click="showEditModal = false" class="text-gray-400 hover:text-white text-lg">&times;</button>
             </div>
 
-            <form method="POST" :action="'/admin/districts/' + editDistrict.id" class="space-y-4 text-xs">
+            <form method="POST" :action="'{{ url(config('app.admin_prefix') . '/districts') }}/' + editDistrict.id" class="space-y-4 text-xs">
                 @csrf
                 @method('PUT')
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -273,7 +273,7 @@
                 </div>
             </form>
 
-            <form id="delete-district-form" method="POST" :action="'/admin/districts/' + editDistrict.id" class="hidden">
+            <form id="delete-district-form" method="POST" :action="'{{ url(config('app.admin_prefix') . '/districts') }}/' + editDistrict.id" class="hidden">
                 @csrf
                 @method('DELETE')
             </form>

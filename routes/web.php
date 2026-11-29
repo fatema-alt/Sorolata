@@ -145,10 +145,12 @@ Route::get('/search', [StaticPageController::class, 'search'])->name('search.ind
 Route::get('/docs/api', fn() => view('docs.api'))->name('docs.api');
 
 // Visual Page Builder Studio & Public Landing Engine
-Route::get('/admin/builder/home', [BuilderController::class, 'home'])->name('builder.home')->middleware(['admin']);
+$adminPrefix = trim((string) config('app.admin_prefix', 'ctrl-panel'), '/');
+
+Route::get("/{$adminPrefix}/builder/home", [BuilderController::class, 'home'])->name('builder.home')->middleware(['admin']);
 Route::get('/builder/home', fn() => redirect()->route('builder.home'))->middleware(['admin']);
-Route::get('/admin/builder/product/{id}', [BuilderController::class, 'product'])->name('builder.product')->middleware(['admin']);
-Route::get('/admin/builder/page/{id}', [BuilderController::class, 'page'])->name('builder.page')->middleware(['admin']);
+Route::get("/{$adminPrefix}/builder/product/{id}", [BuilderController::class, 'product'])->name('builder.product')->middleware(['admin']);
+Route::get("/{$adminPrefix}/builder/page/{id}", [BuilderController::class, 'page'])->name('builder.page')->middleware(['admin']);
 Route::get('/builder/product/{id}', fn($id) => redirect()->route('builder.product', $id))->middleware(['admin']);
 Route::get('/builder/page/{id}', fn($id) => redirect()->route('builder.page', $id))->middleware(['admin']);
 Route::get('/landing/{slug}', [BuilderController::class, 'landing'])->name('builder.landing');
@@ -161,11 +163,11 @@ Route::get('/page/{slug}', [BuilderController::class, 'landing'])->name('builder
 */
 
 // Admin Guest Authentication Routes
-Route::get('/admin/login', [\App\Http\Controllers\Admin\AdminAuthController::class, 'showLogin'])->name('admin.login');
-Route::post('/admin/login', [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('admin.login.submit');
+Route::get("/{$adminPrefix}/login", [\App\Http\Controllers\Admin\AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post("/{$adminPrefix}/login", [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('admin.login.submit');
 
 // Protected Admin Studio Operations
-Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function (): void {
+Route::prefix($adminPrefix)->name('admin.')->middleware(['admin'])->group(function (): void {
     // Session & Profile Lifecycle
     Route::post('/logout', [\App\Http\Controllers\Admin\AdminAuthController::class, 'logout'])->name('logout');
     Route::get('/profile', [\App\Http\Controllers\Admin\AdminAuthController::class, 'profile'])->name('profile');

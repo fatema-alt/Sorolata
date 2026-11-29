@@ -300,7 +300,7 @@
                     <button type="button" @click="editModal = false" class="w-8 h-8 rounded-full bg-[#222733] hover:bg-gray-700 text-gray-300 hover:text-white flex items-center justify-center transition">✕</button>
                 </div>
 
-                <form :action="'{{ url('/admin/collections') }}/' + editCollection.id" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0 overflow-hidden text-xs">
+                <form :action="'{{ url(config('app.admin_prefix') . '/collections') }}/' + editCollection.id" method="POST" enctype="multipart/form-data" class="flex flex-col flex-1 min-h-0 overflow-hidden text-xs">
                     @csrf
                     @method('PUT')
 

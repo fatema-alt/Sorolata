@@ -47,7 +47,7 @@
          },
          openEdit(a) {
              this.isEdit = true;
-             this.formAction = '{{ url('/admin/artisans') }}/' + a.id;
+             this.formAction = '{{ url(config('app.admin_prefix') . '/artisans') }}/' + a.id;
              this.form = Object.assign({}, a);
              this.modalOpen = true;
          }

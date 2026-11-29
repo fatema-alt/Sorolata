@@ -49,7 +49,7 @@
                 this.searchResults = null;
                 return;
             }
-            fetch('/admin/api/command-search?q=' + encodeURIComponent(this.searchQuery))
+            fetch('{{ route('admin.command-search') }}?q=' + encodeURIComponent(this.searchQuery))
                 .then(res => res.json())
                 .then(data => { this.searchResults = data; });
         }
