@@ -79,6 +79,7 @@ class CartController extends Controller
                 'success' => true,
                 'message' => __('Added :quantity × :title to your Collector Bag.', ['quantity' => $quantity, 'title' => $product->title]),
                 'cart_count' => $totalCount,
+                'redirect_url' => $request->boolean('buy_now') ? route('checkout.index') : null,
                 'product' => [
                     'id' => $product->id,
                     'title' => $product->title,
@@ -86,6 +87,10 @@ class CartController extends Controller
                 ],
                 'analytics' => $analyticsPayload,
             ]);
+        }
+
+        if ($request->boolean('buy_now')) {
+            return redirect()->route('checkout.index');
         }
 
         return back()->with('success', __('Added :quantity × :title to your Collector Bag.', ['quantity' => $quantity, 'title' => $product->title]));

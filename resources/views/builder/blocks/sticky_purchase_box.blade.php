@@ -142,11 +142,15 @@
                             <input type="number" name="quantity" value="1" min="1" max="{{ $product->stock_quantity }}" class="w-12 text-center text-sm font-semibold text-[#1D1D1D] focus:outline-none bg-transparent">
                         </div>
 
-                        <button type="submit" class="flex-grow py-4 px-8 bg-[#214E34] hover:bg-[#173825] text-white rounded-full font-medium tracking-wide text-sm transition-luxury shadow-soft-xs hover:shadow-soft-md flex items-center justify-center space-x-3 cursor-pointer">
+                        <button type="submit" class="flex-grow py-4 px-6 bg-[#214E34] hover:bg-[#173825] text-white rounded-full font-medium tracking-wide text-sm transition-luxury shadow-soft-xs hover:shadow-soft-md flex items-center justify-center space-x-2 cursor-pointer">
                             <span>{{ !empty($settings['primary_cta_text']) ? $settings['primary_cta_text'] : __('Acquire Piece & Add To Collector Bag') }}</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
+                        </button>
+
+                        <button type="submit" name="buy_now" value="1" class="py-4 px-6 bg-[#B8892F] hover:bg-[#9c7224] text-white rounded-full font-medium tracking-wide text-sm transition-luxury shadow-soft-xs hover:shadow-soft-md flex items-center justify-center space-x-2 cursor-pointer whitespace-nowrap">
+                            <span>{{ __('Order Now') }} →</span>
                         </button>
                     </div>
 

@@ -16,7 +16,7 @@
         adding: false, 
         added: false,
         buttonText: '{{ addslashes(__('Bring it home')) }}',
-        addToCart() {
+        addToCart(buyNow = false) {
             this.adding = true;
             fetch('{{ route('cart.store') }}', {
                 method: 'POST',
@@ -25,10 +25,14 @@
                     'X-CSRF-TOKEN': '{{ csrf_token() }}',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify({ product_id: {{ $product->id }}, quantity: 1 })
+                body: JSON.stringify({ product_id: {{ $product->id }}, quantity: 1, buy_now: buyNow ? 1 : 0 })
             })
             .then(res => res.json())
             .then(data => {
+                if (buyNow) {
+                    window.location.href = data.redirect_url || '{{ route('checkout.index') }}';
+                    return;
+                }
                 this.adding = false;
                 this.added = true;
                 this.buttonText = '✓ {{ addslashes(__('Added')) }}';
@@ -145,6 +149,14 @@
                                 </svg>
                             </template>
                             <span x-text="buttonText">{{ __('Bring it home') }}</span>
+                        </button>
+
+                        <!-- Direct Order Now Button -->
+                        <button type="button"
+                                @click="addToCart(true)"
+                                :disabled="adding"
+                                class="flex-1 sm:flex-initial inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-[#B8892F] hover:bg-[#9c7224] transition-all shadow-sm active:scale-95 whitespace-nowrap">
+                            {{ __('Order Now') }} →
                         </button>
                     @endif
 

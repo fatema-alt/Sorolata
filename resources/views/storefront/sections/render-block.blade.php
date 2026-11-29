@@ -1061,8 +1061,12 @@
                   <button type="button" @click="qty++" style="width:38px; height:38px; border:0; background:none; color:#1F4D3A; font-size:18px; font-weight:700; cursor:pointer">+</button>
                 </div>
 
-                <button type="submit" style="flex:1 1 200px; background:#1F4D3A; color:#FBF6EC; border:0; border-radius:999px; padding:15px 30px; font-size:16px; font-weight:600; min-height:50px; cursor:pointer">
+                <button type="submit" onclick="this.form.dataset.buyNow = '';" style="flex:1 1 170px; background:#1F4D3A; color:#FBF6EC; border:0; border-radius:999px; padding:15px 24px; font-size:15px; font-weight:600; min-height:50px; cursor:pointer">
                   {{ $btnText }}
+                </button>
+
+                <button type="submit" name="buy_now" value="1" onclick="this.form.dataset.buyNow = '1';" style="flex:1 1 170px; background:#B8892F; color:#FBF6EC; border:0; border-radius:999px; padding:15px 24px; font-size:15px; font-weight:600; min-height:50px; cursor:pointer">
+                  {{ __('Order Now') }} →
                 </button>
               </form>
 
@@ -1074,6 +1078,10 @@
             @if(!$isBuilder)
               <script>
                 window.soroHandleAddToBag = async function(form, e) {
+                  if (form.dataset.buyNow === '1') {
+                    form.dataset.buyNow = '';
+                    return true;
+                  }
                   e.preventDefault();
                   var btn = form.querySelector('button[type="submit"]');
                   var origText = btn ? btn.textContent : '';
