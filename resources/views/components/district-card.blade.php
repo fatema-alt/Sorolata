@@ -7,17 +7,19 @@
     <div class="pr-8">
         <div class="flex items-center justify-between mb-2">
             <span class="text-[11px] uppercase tracking-[0.14em] text-[#8F3F26] font-bold">
-                {{ $district->division->value }}
+                {{ $district->division ? __($district->division->value) : __('Bangladesh') }}
             </span>
         </div>
         
         <h4 class="font-editorial-heading text-2xl font-semibold text-[#1F4D3A] group-hover:text-[#8F3F26] transition-colors">
-            {{ $district->name_en }}
+            {{ $district->getLocalized('name') }}
         </h4>
         
+        @if(app()->getLocale() !== 'bn' && $district->name_bn)
         <span class="text-sm font-editorial-bangla text-[#5A5044] block mt-0.5">
             {{ $district->name_bn }}
         </span>
+        @endif
     </div>
 
     <div class="pt-3 border-t border-[#E3D8BC]/70">

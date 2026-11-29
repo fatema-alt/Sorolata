@@ -31,7 +31,7 @@
         ? array_values(array_filter($savedSections, fn ($s) => is_array($s) && ($s['is_active'] ?? true)))
         : \App\Livewire\Builder\VisualPageBuilder::getSorolataProductDefaults($product);
 
-    $districtName = $product->district?->name_en ?? $product->district?->getLocalized('name') ?? __('Bangladesh');
+    $districtName = $product->district?->getLocalized('name') ?? __('Bangladesh');
     $artisanName = $product->artisan?->getLocalized('full_name') ?? __('Master Maker');
 @endphp
 

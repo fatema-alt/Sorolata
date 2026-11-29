@@ -33,6 +33,10 @@
                 </div>
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="block text-xs font-semibold text-gray-300 mb-1">Subtitle (English)</label><input name="subtitle" value="{{ old('subtitle') }}" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3.5 py-2.5"></div>
+                <div><label class="block text-xs font-semibold text-gray-300 mb-1">Subtitle (বাংলা)</label><input name="subtitle_bn" value="{{ old('subtitle_bn') }}" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3.5 py-2.5"></div>
+            </div>
             <!-- 2. Pricing & Stock -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
@@ -179,6 +183,10 @@
             </div>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Full Description (English)</label><textarea name="long_description" rows="4" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3.5 py-2.5">{{ old('long_description') }}</textarea></div>
+            <div><label class="block text-xs font-semibold text-gray-300 mb-1">Full Description (বাংলা)</label><textarea name="long_description_bn" rows="4" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3.5 py-2.5">{{ old('long_description_bn') }}</textarea></div>
+        </div>
         <div class="flex items-center justify-end space-x-3 pt-4 border-t border-[#252a36]">
             <a href="{{ route('admin.products.index') }}" class="px-4 py-2 rounded-xl border border-[#2d3444] text-xs font-medium text-gray-300 hover:bg-[#222733] transition-colors">
                 Cancel

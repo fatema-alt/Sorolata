@@ -82,6 +82,8 @@ class AdminProductController extends Controller
             'district_id' => 'nullable|exists:districts,id',
             'short_description' => 'nullable|string',
             'short_description_bn' => 'nullable|string',
+            'long_description' => 'nullable|string',
+            'long_description_bn' => 'nullable|string',
             'handmade_duration' => 'nullable|string',
             'image_file' => 'nullable|image|max:10240',
             'images.*' => 'nullable|image|max:10240',
@@ -104,6 +106,8 @@ class AdminProductController extends Controller
             'district_id' => $validated['district_id'] ?? null,
             'short_description' => $validated['short_description'] ?? null,
             'short_description_bn' => $validated['short_description_bn'] ?? null,
+            'long_description' => $validated['long_description'] ?? null,
+            'long_description_bn' => $validated['long_description_bn'] ?? null,
             'handmade_duration' => $validated['handmade_duration'] ?? null,
             'status' => ProductStatus::PUBLISHED,
         ]);

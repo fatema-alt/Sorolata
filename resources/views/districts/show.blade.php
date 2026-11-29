@@ -19,13 +19,16 @@
                     <span class="text-[#1D1D1D] font-semibold">{{ $district->getLocalized('name') }}</span>
                 </div>
                 <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#214E34] font-bold">
-                    <span>{{ $district->division instanceof \BackedEnum ? $district->division->value : ($district->division ?? 'Bangladesh') }}</span>
+                    <span>{{ __($district->division?->value ?? 'Bangladesh') }}</span>
                     <span>•</span>
                     <span class="font-editorial-bangla">{{ $district->name_bn }}</span>
                 </div>
                 <h1 class="font-editorial-heading text-4xl sm:text-6xl font-light text-[#1D1D1D]">
                     {{ $district->getLocalized('name') }}
                 </h1>
+                @if ($district->getLocalized('gi_specialty'))
+                    <p class="text-sm font-semibold text-[#214E34]">{{ $district->getLocalized('gi_specialty') }}</p>
+                @endif
                 <p class="font-editorial-body text-lg text-[#555555] leading-relaxed">
                     {{ $district->getLocalized('historical_narrative') }}
                 </p>

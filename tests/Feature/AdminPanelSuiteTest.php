@@ -81,6 +81,8 @@ class AdminPanelSuiteTest extends TestCase
             'stock_quantity' => 7,
             'short_description' => 'Woven with gold and silver zari on pit looms.',
             'handmade_duration' => '45 Days Handloom',
+            'subtitle' => 'English subtitle', 'subtitle_bn' => 'বাংলা উপশিরোনাম',
+            'long_description' => 'English full description', 'long_description_bn' => 'বাংলা বিস্তারিত বিবরণ',
         ];
 
         $response = $this->actingAs($this->adminUser)->post(route('admin.products.store'), $payload);
@@ -335,6 +337,25 @@ class AdminPanelSuiteTest extends TestCase
             ->assertRedirect()->assertSessionHas('error');
 
         $this->assertDatabaseHas('districts', ['id' => $district->id, 'deleted_at' => null]);
+    }
+    public function test_district_storefront_displays_fields_in_selected_language(): void
+    {
+        $district = \App\Models\District::create([
+            'name_en' => 'Example District', 'name_bn' => 'উদাহরণ জেলা',
+            'division' => 'Dhaka Division', 'gi_specialty' => 'English craft',
+            'gi_specialty_bn' => 'বাংলা কারুশিল্প', 'river_basin' => 'English basin',
+            'river_basin_bn' => 'বাংলা অববাহিকা', 'historical_narrative' => 'English history',
+            'historical_narrative_bn' => 'বাংলা ইতিহাস',
+        ]);
+
+        $this->withSession(['locale' => 'bn'])->get(route('district.show', $district->slug))
+            ->assertOk()->assertSee('উদাহরণ জেলা')->assertSee('বাংলা কারুশিল্প')
+            ->assertSee('বাংলা অববাহিকা')->assertSee('বাংলা ইতিহাস')->assertSee('ঢাকা বিভাগ');
+        $this->withSession(['locale' => 'en'])->get(route('district.show', $district->slug))
+            ->assertOk()->assertSee('Example District')->assertSee('English craft')
+            ->assertSee('English basin')->assertSee('English history')->assertSee('Dhaka Division');
+        $this->withSession(['locale' => 'bn'])->get(route('districts.index'))
+            ->assertOk()->assertSee('উদাহরণ জেলা')->assertSee('বাংলা কারুশিল্প');
     }
     public function test_admin_can_update_a_district(): void
     {
