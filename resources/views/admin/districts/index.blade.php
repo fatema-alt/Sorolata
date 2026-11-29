@@ -124,10 +124,10 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
-         style="display: none;">
+         class="fixed inset-0 z-50 flex p-4 bg-black/70 backdrop-blur-sm"
+         style="display: none; overflow-y: auto; overscroll-behavior: contain;">
         
-        <div @click.away="showCreateModal = false" class="w-full max-w-xl bg-[#161922] border border-[#252a36] rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <div @click.away="showCreateModal = false" class="w-full max-w-xl bg-[#161922] border border-[#252a36] rounded-2xl p-6 shadow-2xl space-y-4 admin-scroll" style="margin: auto; flex-shrink: 0; max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain;">
             <div class="flex items-center justify-between pb-3 border-b border-[#252a36]">
                 <h3 class="text-sm font-bold text-white uppercase tracking-wider">Add New Geographical Basin / District</h3>
                 <button type="button" @click="showCreateModal = false" class="text-gray-400 hover:text-white text-lg">&times;</button>
@@ -215,10 +215,10 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
-         style="display: none;">
+         class="fixed inset-0 z-50 flex p-4 bg-black/70 backdrop-blur-sm"
+         style="display: none; overflow-y: auto; overscroll-behavior: contain;">
         
-        <div @click.away="showEditModal = false" class="w-full max-w-xl bg-[#161922] border border-[#252a36] rounded-2xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <div @click.away="showEditModal = false" class="w-full max-w-xl bg-[#161922] border border-[#252a36] rounded-2xl p-6 shadow-2xl space-y-4 admin-scroll" style="margin: auto; flex-shrink: 0; max-height: calc(100vh - 2rem); overflow-y: auto; overscroll-behavior: contain;">
             <div class="flex items-center justify-between pb-3 border-b border-[#252a36]">
                 <h3 class="text-sm font-bold text-white uppercase tracking-wider">Edit District: <span x-text="editDistrict.name_en"></span></h3>
                 <button type="button" @click="showEditModal = false" class="text-gray-400 hover:text-white text-lg">&times;</button>
