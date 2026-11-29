@@ -137,10 +137,10 @@ class AdminArtisanDistrictController extends Controller
             'division' => ['nullable', Rule::enum(DistrictRegion::class)],
             'gi_specialty' => 'nullable|string|max:255',
             'gi_specialty_bn' => 'nullable|string|max:255',
-            'river_basin' => 'nullable|string|max:255',
-            'river_basin_bn' => 'nullable|string|max:255',
-            'historical_narrative' => 'nullable|string|max:2000',
-            'historical_narrative_bn' => 'nullable|string|max:2000',
+            'river_basin' => 'nullable|string|max:10000',
+            'river_basin_bn' => 'nullable|string|max:10000',
+            'historical_narrative' => 'nullable|string|max:10000',
+            'historical_narrative_bn' => 'nullable|string|max:10000',
         ]);
 
         $validated['uuid'] = (string) Str::uuid();
@@ -161,10 +161,10 @@ class AdminArtisanDistrictController extends Controller
             'division' => ['nullable', Rule::enum(DistrictRegion::class)],
             'gi_specialty' => 'nullable|string|max:255',
             'gi_specialty_bn' => 'nullable|string|max:255',
-            'river_basin' => 'nullable|string|max:255',
-            'river_basin_bn' => 'nullable|string|max:255',
-            'historical_narrative' => 'nullable|string|max:2000',
-            'historical_narrative_bn' => 'nullable|string|max:2000',
+            'river_basin' => 'nullable|string|max:10000',
+            'river_basin_bn' => 'nullable|string|max:10000',
+            'historical_narrative' => 'nullable|string|max:10000',
+            'historical_narrative_bn' => 'nullable|string|max:10000',
         ]);
 
         $district->update($validated);

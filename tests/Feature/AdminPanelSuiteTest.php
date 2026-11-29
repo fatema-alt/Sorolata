@@ -357,6 +357,21 @@ class AdminPanelSuiteTest extends TestCase
         $this->withSession(['locale' => 'bn'])->get(route('districts.index'))
             ->assertOk()->assertSee('উদাহরণ জেলা')->assertSee('বাংলা কারুশিল্প');
     }
+    public function test_district_accepts_long_bilingual_basin_and_history(): void
+    {
+        $district = \App\Models\District::firstOrFail();
+        $fields = [
+            'name_en' => 'Long descriptions',
+            'river_basin' => str_repeat('River basin ', 30),
+            'river_basin_bn' => str_repeat('নদী অববাহিকা ', 30),
+            'historical_narrative' => str_repeat('Heritage history ', 150),
+            'historical_narrative_bn' => str_repeat('ঐতিহাসিক বর্ণনা ', 150),
+        ];
+
+        $this->actingAs($this->adminUser)->put(route('admin.districts.update', $district->id), $fields)
+            ->assertRedirect()->assertSessionHasNoErrors()->assertSessionHas('success');
+        $this->assertDatabaseHas('districts', ['id' => $district->id] + array_map('trim', $fields));
+    }
     public function test_admin_can_update_a_district(): void
     {
         $district = \App\Models\District::firstOrFail();

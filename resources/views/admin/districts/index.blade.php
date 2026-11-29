@@ -166,7 +166,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (English)</label>
-                        <input type="text" name="river_basin" x-model="createDistrict.river_basin" placeholder="e.g. Padma River Basin" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <textarea rows="3" maxlength="10000" name="river_basin" x-model="createDistrict.river_basin" placeholder="e.g. Padma River Basin" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none"></textarea>
                     </div>
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">Division (বিভাগ)</label>
@@ -186,17 +186,17 @@
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (বাংলা)</label>
-                    <input type="text" name="river_basin_bn" x-model="createDistrict.river_basin_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                    <textarea rows="3" maxlength="10000" name="river_basin_bn" x-model="createDistrict.river_basin_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">Historical Narrative & Cultural Lineage (English)</label>
-                    <textarea rows="2" name="historical_narrative" x-model="createDistrict.historical_narrative" placeholder="Write historical significance, soil minerals or craft heritage..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
+                    <textarea rows="5" maxlength="10000" name="historical_narrative" x-model="createDistrict.historical_narrative" placeholder="Write historical significance, soil minerals or craft heritage..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">ঐতিহাসিক পটভূমি ও কারুকাজ পরিচয় (বাংলা)</label>
-                    <textarea rows="2" name="historical_narrative_bn" x-model="createDistrict.historical_narrative_bn" placeholder="এই জেলার কারুশিল্পের ঐতিহ্য ও ইতিহাস..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
+                    <textarea rows="5" maxlength="10000" name="historical_narrative_bn" x-model="createDistrict.historical_narrative_bn" placeholder="এই জেলার কারুশিল্পের ঐতিহ্য ও ইতিহাস..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#252a36]">
@@ -259,7 +259,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (English)</label>
-                        <input type="text" name="river_basin" x-model="editDistrict.river_basin" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <textarea rows="3" maxlength="10000" name="river_basin" x-model="editDistrict.river_basin" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none"></textarea>
                     </div>
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">Division (বিভাগ)</label>
@@ -279,17 +279,17 @@
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (বাংলা)</label>
-                    <input type="text" name="river_basin_bn" x-model="editDistrict.river_basin_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                    <textarea rows="3" maxlength="10000" name="river_basin_bn" x-model="editDistrict.river_basin_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">Historical Narrative & Cultural Lineage (English)</label>
-                    <textarea rows="2" name="historical_narrative" x-model="editDistrict.historical_narrative" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
+                    <textarea rows="5" maxlength="10000" name="historical_narrative" x-model="editDistrict.historical_narrative" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">ঐতিহাসিক পটভূমি ও কারুকাজ পরিচয় (বাংলা)</label>
-                    <textarea rows="2" name="historical_narrative_bn" x-model="editDistrict.historical_narrative_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
+                    <textarea rows="5" maxlength="10000" name="historical_narrative_bn" x-model="editDistrict.historical_narrative_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-between pt-3 border-t border-[#252a36]">
