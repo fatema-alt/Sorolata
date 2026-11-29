@@ -768,6 +768,7 @@
                 </div>
             </div>
         </div>
+        <div x-show="tab !== 'backup'">
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#214E34] hover:bg-[#2c6846] text-white text-xs font-semibold shadow-sm transition-all">
                 Save All Settings
             </button>

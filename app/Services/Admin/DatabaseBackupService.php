@@ -228,14 +228,22 @@ class DatabaseBackupService
         }
 
         // Check if mysqldump is in PATH
-        $isWindows = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
-        $checkCmd = $isWindows ? 'where.exe mysqldump 2>nul' : 'which mysqldump 2>/dev/null';
-        $output = @shell_exec($checkCmd);
-        if ($output && trim($output) !== '') {
-            $lines = explode(PHP_EOL, trim($output));
-            if (! empty($lines[0]) && (File::exists($lines[0]) || ! str_contains($lines[0], '\\'))) {
-                return trim($lines[0]);
+        if (! function_exists('shell_exec')) {
+            return null;
+        }
+
+        try {
+            $isWindows = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
+            $checkCmd = $isWindows ? 'where.exe mysqldump 2>nul' : 'which mysqldump 2>/dev/null';
+            $output = @shell_exec($checkCmd);
+            if ($output && trim($output) !== '') {
+                $lines = explode(PHP_EOL, trim($output));
+                if (! empty($lines[0]) && (File::exists($lines[0]) || ! str_contains($lines[0], '\\'))) {
+                    return trim($lines[0]);
+                }
             }
+        } catch (\Throwable) {
+            return null;
         }
 
         return null;
@@ -246,6 +254,10 @@ class DatabaseBackupService
      */
     protected function exportWithMysqldump(string $binaryPath, string $filepath): bool
     {
+        if (! function_exists('exec')) {
+            return false;
+        }
+
         try {
             $host = config('database.connections.mysql.host', '127.0.0.1');
             $port = config('database.connections.mysql.port', '3306');
