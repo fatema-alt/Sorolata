@@ -36,6 +36,16 @@
         </div>
     @endif
 
+    @if ($errors->any())
+        <div role="alert" class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs">
+            <p class="font-semibold">The district could not be saved:</p>
+            <ul class="list-disc pl-4 mt-1">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <!-- Districts Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse ($districts as $d)
@@ -202,7 +212,7 @@
                 <button type="button" @click="showEditModal = false" class="text-gray-400 hover:text-white text-lg">&times;</button>
             </div>
 
-            <form method="POST" :action="'{{ url(config('app.admin_prefix') . '/districts') }}/' + editDistrict.id" class="space-y-4 text-xs">
+            <form method="POST" :action="'{{ route('admin.districts.index', [], false) }}/' + editDistrict.id" class="space-y-4 text-xs">
                 @csrf
                 @method('PUT')
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -274,7 +284,7 @@
                 </div>
             </form>
 
-            <form id="delete-district-form" method="POST" :action="'{{ url(config('app.admin_prefix') . '/districts') }}/' + editDistrict.id" class="hidden">
+            <form id="delete-district-form" method="POST" :action="'{{ route('admin.districts.index', [], false) }}/' + editDistrict.id" class="hidden">
                 @csrf
                 @method('DELETE')
             </form>

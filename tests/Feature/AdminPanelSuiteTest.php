@@ -299,6 +299,30 @@ class AdminPanelSuiteTest extends TestCase
         $collRes->assertSee('Curated Heritage Collections');
     }
 
+    public function test_admin_can_update_a_district(): void
+    {
+        $district = \App\Models\District::firstOrFail();
+
+        $response = $this->actingAs($this->adminUser)->put(route('admin.districts.update', $district->id), [
+            'name_en' => 'Updated District',
+            'name_bn' => 'পরিবর্তিত জেলা',
+            'division' => 'Dhaka Division',
+            'gi_specialty' => 'Updated craft',
+            'river_basin' => 'Updated river',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasNoErrors();
+        $response->assertSessionHas('success');
+        $this->assertDatabaseHas('districts', [
+            'id' => $district->id,
+            'name_en' => 'Updated District',
+            'name_bn' => 'পরিবর্তিত জেলা',
+            'division' => 'Dhaka Division',
+            'gi_specialty' => 'Updated craft',
+            'river_basin' => 'Updated river',
+        ]);
+    }
     public function test_admin_can_create_update_and_delete_collection(): void
     {
         $product = Product::firstOrFail();
