@@ -73,18 +73,19 @@
                     
                     <div class="flex items-center gap-2">
                         <button type="button" 
-                                @click="editDistrict = {
-                                    id: {{ $d->id }},
-                                    name_en: @json($d->name_en),
-                                    name_bn: @json($d->name_bn ?? ''),
-                                    division: @json($d->division instanceof \BackedEnum ? $d->division->value : (string) ($d->division ?? '')),
-                                    gi_specialty: @json($d->gi_specialty ?? ''),
-                                    gi_specialty_bn: @json($d->gi_specialty_bn ?? ''),
-                                    river_basin: @json($d->river_basin ?? ''),
-                                    river_basin_bn: @json($d->river_basin_bn ?? ''),
-                                    historical_narrative: @json($d->historical_narrative ?? ''),
-                                    historical_narrative_bn: @json($d->historical_narrative_bn ?? '')
-                                }; showEditModal = true" 
+                                data-district="{{ json_encode([
+                                    'id' => $d->id,
+                                    'name_en' => $d->name_en,
+                                    'name_bn' => $d->name_bn ?? '',
+                                    'division' => $d->division instanceof \BackedEnum ? $d->division->value : (string) ($d->division ?? ''),
+                                    'gi_specialty' => $d->gi_specialty ?? '',
+                                    'gi_specialty_bn' => $d->gi_specialty_bn ?? '',
+                                    'river_basin' => $d->river_basin ?? '',
+                                    'river_basin_bn' => $d->river_basin_bn ?? '',
+                                    'historical_narrative' => $d->historical_narrative ?? '',
+                                    'historical_narrative_bn' => $d->historical_narrative_bn ?? '',
+                                ]) }}"
+                                @click="editDistrict = JSON.parse($el.dataset.district); showEditModal = true"
                                 class="text-gray-400 hover:text-white text-[11px] font-medium transition-colors cursor-pointer">
                             Edit
                         </button>
