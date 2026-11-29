@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ArtisanCraftType;
+use App\Enums\DistrictRegion;
 use App\Http\Controllers\Controller;
 use App\Models\Artisan;
 use App\Models\Collection;
@@ -14,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class AdminArtisanDistrictController extends Controller
 {
@@ -132,7 +134,7 @@ class AdminArtisanDistrictController extends Controller
         $validated = $request->validate([
             'name_en' => 'required|string|max:100',
             'name_bn' => 'nullable|string|max:100',
-            'division' => 'nullable|string|max:50',
+            'division' => ['nullable', Rule::enum(DistrictRegion::class)],
             'gi_specialty' => 'nullable|string|max:255',
             'gi_specialty_bn' => 'nullable|string|max:255',
             'river_basin' => 'nullable|string|max:255',
@@ -141,22 +143,8 @@ class AdminArtisanDistrictController extends Controller
             'historical_narrative_bn' => 'nullable|string|max:2000',
         ]);
 
-        if (!empty($validated['division'])) {
-            $validated['division'] = \App\Enums\DistrictRegion::tryFrom($validated['division']) 
-                ?? \App\Enums\DistrictRegion::tryFrom($validated['division'] . ' Division') 
-                ?? $validated['division'];
-        } else {
-            $validated['division'] = null;
-        }
-
         $validated['uuid'] = (string) Str::uuid();
-        $validated['slug'] = Str::slug($validated['name_en']);
-        
-        $base = $validated['slug'];
-        $i = 1;
-        while (District::where('slug', $validated['slug'])->exists()) {
-            $validated['slug'] = $base . '-' . $i++;
-        }
+        $validated['slug'] = District::generateUniqueSlug($validated['name_en']);
 
         $district = District::create($validated);
 
@@ -170,7 +158,7 @@ class AdminArtisanDistrictController extends Controller
         $validated = $request->validate([
             'name_en' => 'required|string|max:100',
             'name_bn' => 'nullable|string|max:100',
-            'division' => 'nullable|string|max:50',
+            'division' => ['nullable', Rule::enum(DistrictRegion::class)],
             'gi_specialty' => 'nullable|string|max:255',
             'gi_specialty_bn' => 'nullable|string|max:255',
             'river_basin' => 'nullable|string|max:255',
@@ -178,14 +166,6 @@ class AdminArtisanDistrictController extends Controller
             'historical_narrative' => 'nullable|string|max:2000',
             'historical_narrative_bn' => 'nullable|string|max:2000',
         ]);
-
-        if (!empty($validated['division'])) {
-            $validated['division'] = \App\Enums\DistrictRegion::tryFrom($validated['division']) 
-                ?? \App\Enums\DistrictRegion::tryFrom($validated['division'] . ' Division') 
-                ?? $validated['division'];
-        } else {
-            $validated['division'] = null;
-        }
 
         $district->update($validated);
 

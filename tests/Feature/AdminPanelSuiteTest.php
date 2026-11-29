@@ -299,6 +299,43 @@ class AdminPanelSuiteTest extends TestCase
         $collRes->assertSee('Curated Heritage Collections');
     }
 
+    public function test_district_creation_accepts_optional_fields_and_avoids_deleted_slugs(): void
+    {
+        $district = \App\Models\District::create([
+            'name_en' => 'Test Basin', 'name_bn' => null, 'division' => null,
+        ]);
+        $district->delete();
+
+        $this->actingAs($this->adminUser)->post(route('admin.districts.store'), [
+            'name_en' => 'Test Basin',
+            'river_basin_bn' => 'নদী অববাহিকা',
+        ])->assertRedirect()->assertSessionHasNoErrors()->assertSessionHas('success');
+
+        $this->assertDatabaseHas('districts', [
+            'name_en' => 'Test Basin', 'slug' => 'test-basin-1',
+            'name_bn' => null, 'division' => null, 'river_basin_bn' => 'নদী অববাহিকা',
+        ]);
+    }
+
+    public function test_district_rejects_invalid_division_and_preserves_input(): void
+    {
+        $this->actingAs($this->adminUser)->from(route('admin.districts.index'))
+            ->post(route('admin.districts.store'), [
+                '_district_form' => 'create', 'name_en' => 'Test Basin', 'division' => 'Invalid',
+            ])->assertRedirect(route('admin.districts.index'))
+            ->assertSessionHasErrors('division')
+            ->assertSessionHasInput('name_en', 'Test Basin');
+    }
+
+    public function test_district_deletion_is_blocked_when_linked_to_products(): void
+    {
+        $district = \App\Models\District::whereHas('products')->firstOrFail();
+
+        $this->actingAs($this->adminUser)->delete(route('admin.districts.destroy', $district->id))
+            ->assertRedirect()->assertSessionHas('error');
+
+        $this->assertDatabaseHas('districts', ['id' => $district->id, 'deleted_at' => null]);
+    }
     public function test_admin_can_update_a_district(): void
     {
         $district = \App\Models\District::firstOrFail();

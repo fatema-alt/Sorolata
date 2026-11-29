@@ -4,8 +4,9 @@
 <div class="space-y-6 max-w-7xl mx-auto" x-data="{ 
     showCreateModal: false, 
     showEditModal: false, 
+    createDistrict: {},
     editDistrict: { id: null, name_en: '', name_bn: '', division: '', gi_specialty: '', gi_specialty_bn: '', river_basin: '', river_basin_bn: '', historical_narrative: '', historical_narrative_bn: '' } 
-}">
+}" data-old-input="{{ json_encode(old()) }}" x-init="if (Object.keys(JSON.parse($el.dataset.oldInput)).length) { const previous = JSON.parse($el.dataset.oldInput); if (previous._district_form === 'create') { createDistrict = previous; showCreateModal = true } else if (previous._district_form === 'edit') { editDistrict = { ...previous, id: previous._district_id }; showEditModal = true } }">
     
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -59,7 +60,7 @@
                     <div class="space-y-1.5 mt-3">
                         <div class="text-xs text-[#A3D9B1] font-semibold flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#A3D9B1]"></span>
-                            <span>{{ $d->gi_specialty ?? 'GI Certified Heritage Craft' }}</span>
+                            <span>{{ $d->gi_specialty ?: 'No craft specialty recorded' }}</span>
                         </div>
                         @if(!empty($d->gi_specialty_bn))
                             <div class="text-[11px] text-gray-400 pl-3">{{ $d->gi_specialty_bn }}</div>
@@ -67,7 +68,7 @@
 
                         <div class="text-[11px] text-gray-400 font-mono mt-2 flex items-center gap-1">
                             <span class="text-gray-500">River Basin:</span>
-                            <span class="text-gray-300">{{ $d->river_basin ?? 'Shitalakshya & Meghna' }}</span>
+                            <span class="text-gray-300">{{ $d->river_basin ?: 'Not recorded' }}</span>
                         </div>
 
                         @if(!empty($d->division))
@@ -100,7 +101,7 @@
                             Edit
                         </button>
 
-                        <a href="{{ route('district.show', !empty($d->slug) ? $d->slug : \Illuminate\Support\Str::slug($d->name_en)) }}" target="_blank" class="text-[#A3D9B1] hover:underline font-semibold text-[11px]">
+                        <a href="{{ route('district.show', !empty($d->slug) ? $d->slug : \Illuminate\Support\Str::slug($d->name_en)) }}" target="_blank" rel="noopener noreferrer" class="text-[#A3D9B1] hover:underline font-semibold text-[11px]">
                             Basin Hub ↗
                         </a>
                     </div>
@@ -132,38 +133,44 @@
                 <button type="button" @click="showCreateModal = false" class="text-gray-400 hover:text-white text-lg">&times;</button>
             </div>
 
-            <form method="POST" action="{{ route('admin.districts.store') }}" class="space-y-4 text-xs">
+            @if ($errors->any())
+                <div role="alert" class="p-3 rounded-xl bg-rose-500/10 text-rose-400 text-xs">
+                    <ul class="list-disc pl-4">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                </div>
+            @endif
+            <form method="POST" action="{{ route('admin.districts.store', [], false) }}" class="space-y-4 text-xs">
                 @csrf
+                <input type="hidden" name="_district_form" value="create">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">District Name (English) *</label>
-                        <input type="text" name="name_en" required placeholder="e.g. Rajshahi" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <input type="text" name="name_en" x-model="createDistrict.name_en" required placeholder="e.g. Rajshahi" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                     </div>
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">District Name (বাংলা)</label>
-                        <input type="text" name="name_bn" placeholder="যেমন: রাজশাহী" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <input type="text" name="name_bn" x-model="createDistrict.name_bn" placeholder="যেমন: রাজশাহী" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">GI Craft Specialty (English)</label>
-                        <input type="text" name="gi_specialty" placeholder="e.g. Pure Silk & Mulberry Sericulture" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <input type="text" name="gi_specialty" x-model="createDistrict.gi_specialty" placeholder="e.g. Pure Silk & Mulberry Sericulture" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                     </div>
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">GI Craft Specialty (বাংলা)</label>
-                        <input type="text" name="gi_specialty_bn" placeholder="যেমন: রাজশাহী রেশম ও খাঁটি সিল্ক বয়ন" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <input type="text" name="gi_specialty_bn" x-model="createDistrict.gi_specialty_bn" placeholder="যেমন: রাজশাহী রেশম ও খাঁটি সিল্ক বয়ন" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (English)</label>
-                        <input type="text" name="river_basin" placeholder="e.g. Padma River Basin" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <input type="text" name="river_basin" x-model="createDistrict.river_basin" placeholder="e.g. Padma River Basin" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                     </div>
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">Division (বিভাগ)</label>
-                        <select name="division" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                        <select name="division" x-model="createDistrict.division" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                             <option value="">Select Division</option>
                             <option value="Dhaka Division">Dhaka Division (ঢাকা)</option>
                             <option value="Chittagong Division">Chittagong Division (চট্টগ্রাম)</option>
@@ -178,13 +185,18 @@
                 </div>
 
                 <div>
+                    <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (বাংলা)</label>
+                    <input type="text" name="river_basin_bn" x-model="createDistrict.river_basin_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
+                </div>
+
+                <div>
                     <label class="block font-semibold text-gray-300 mb-1">Historical Narrative & Cultural Lineage (English)</label>
-                    <textarea rows="2" name="historical_narrative" placeholder="Write historical significance, soil minerals or craft heritage..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
+                    <textarea rows="2" name="historical_narrative" x-model="createDistrict.historical_narrative" placeholder="Write historical significance, soil minerals or craft heritage..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-gray-300 mb-1">ঐতিহাসিক পটভূমি ও কারুকাজ পরিচয় (বাংলা)</label>
-                    <textarea rows="2" name="historical_narrative_bn" placeholder="এই জেলার কারুশিল্পের ঐতিহ্য ও ইতিহাস..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
+                    <textarea rows="2" name="historical_narrative_bn" x-model="createDistrict.historical_narrative_bn" placeholder="এই জেলার কারুশিল্পের ঐতিহ্য ও ইতিহাস..." class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white p-3 focus:border-[#214E34] focus:outline-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#252a36]">
@@ -212,9 +224,16 @@
                 <button type="button" @click="showEditModal = false" class="text-gray-400 hover:text-white text-lg">&times;</button>
             </div>
 
+            @if ($errors->any())
+                <div role="alert" class="p-3 rounded-xl bg-rose-500/10 text-rose-400 text-xs">
+                    <ul class="list-disc pl-4">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                </div>
+            @endif
             <form method="POST" :action="'{{ route('admin.districts.index', [], false) }}/' + editDistrict.id" class="space-y-4 text-xs">
                 @csrf
                 @method('PUT')
+                <input type="hidden" name="_district_form" value="edit">
+                <input type="hidden" name="_district_id" :value="editDistrict.id">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-gray-300 mb-1">District Name (English) *</label>
@@ -256,6 +275,11 @@
                             <option value="Mymensingh Division">Mymensingh Division (ময়মনসিংহ)</option>
                         </select>
                     </div>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-gray-300 mb-1">River Basin & Climate (বাংলা)</label>
+                    <input type="text" name="river_basin_bn" x-model="editDistrict.river_basin_bn" class="w-full bg-[#0f1115] border border-[#282d37] rounded-xl text-xs text-white px-3 py-2.5 focus:border-[#214E34] focus:outline-none">
                 </div>
 
                 <div>

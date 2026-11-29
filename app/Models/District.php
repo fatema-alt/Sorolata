@@ -37,7 +37,7 @@ class District extends Model
     protected static function booted(): void
     {
         static::creating(function (District $district): void {
-            if (empty($district->slug) && !empty($district->name_en)) {
+            if (empty($district->getAttributes()['slug']) && !empty($district->name_en)) {
                 $district->slug = static::generateUniqueSlug($district->name_en);
             }
         });
@@ -52,7 +52,7 @@ class District extends Model
         $slug = $base;
         $counter = 1;
 
-        while (static::where('slug', $slug)->exists()) {
+        while (static::withTrashed()->where('slug', $slug)->exists()) {
             $slug = "{$base}-{$counter}";
             $counter++;
         }
