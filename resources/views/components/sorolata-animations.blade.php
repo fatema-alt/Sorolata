@@ -1,4 +1,16 @@
 <style>
+  /* Top announcement marquee layout (always active, even with reduced motion) */
+  .soro-marquee-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .soro-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    width: max-content;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     /* Smooth scroll & crisp GPU-only transitions */
     html { scroll-behavior: smooth; }
@@ -8,15 +20,7 @@
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
-    .soro-marquee-wrap {
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-    }
     .soro-marquee-track {
-      display: inline-flex;
-      align-items: center;
-      width: max-content;
       animation: soroMarquee 28s linear infinite;
       will-change: transform;
     }

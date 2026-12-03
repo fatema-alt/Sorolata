@@ -19,6 +19,8 @@
     a:hover{text-decoration:underline}
     button{font-family:inherit;cursor:pointer}
     input{font-family:inherit}
+    .soro-marquee-wrap{overflow:hidden;white-space:nowrap;position:relative}
+    .soro-marquee-track{display:inline-flex;align-items:center;width:max-content}
   </style>
 </head>
 <body>

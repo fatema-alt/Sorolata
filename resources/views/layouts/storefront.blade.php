@@ -33,6 +33,16 @@
         .font-editorial-bangla {
             font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif !important;
         }
+        .soro-marquee-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .soro-marquee-track {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+        }
     </style>
 </head>
 <body
@@ -86,8 +96,8 @@
     <!-- Top Announcement Bar (Homepage Essence) -->
     @if($hs['show_topbar'] ?? true)
         @php $topbarText = $hs['topbar_text'] ?? 'Free insured delivery to Bangladesh, USA, UK, Canada and Europe'; @endphp
-        <div class="soro-marquee-wrap" style="background:{{ $hs['topbar_bg'] ?? '#1F4D3A' }}; color:{{ $hs['topbar_color'] ?? '#FBF6EC' }}; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:10px 0">
-            <div class="soro-marquee-track">
+        <div class="soro-marquee-wrap" style="overflow:hidden; white-space:nowrap; position:relative; background:{{ $hs['topbar_bg'] ?? '#1F4D3A' }}; color:{{ $hs['topbar_color'] ?? '#FBF6EC' }}; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:10px 0">
+            <div class="soro-marquee-track" style="display:inline-flex; align-items:center; width:max-content">
                 @for($mGroup = 0; $mGroup < 2; $mGroup++)
                     <div aria-hidden="{{ $mGroup === 1 ? 'true' : 'false' }}" style="display:inline-flex; align-items:center">
                         @for($mRep = 0; $mRep < 4; $mRep++)
