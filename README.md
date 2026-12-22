@@ -13,7 +13,7 @@
 
 ---
 
-## 🌿 About Sorolata
+##  About Sorolata
 
 **Sorolata** is a heritage-focused e-commerce platform designed to showcase, preserve, and promote Bangladesh's traditional craftsmanship through digital technology.
 
@@ -25,9 +25,9 @@ The platform brings together authentic handmade products, artisan stories, regio
 
 **Our vision:** To build a digital gateway for Bangladesh's living heritage, empowering artisans while making traditional craftsmanship accessible to the world.
 
-## ✨ Key Features
+## Key Features
 
-### 🛍️ E-commerce & Shopping
+### E-commerce & Shopping
 - Modern product catalog and product detail pages.
 - Product categories and curated collections.
 - Product variants, SKU management, and inventory tracking.
@@ -46,7 +46,7 @@ The platform brings together authentic handmade products, artisan stories, regio
 - Editorial stories highlighting Bangladesh's craftsmanship.
 - Curated heritage collections.
 
-### 💳 Payment & Delivery Architecture
+### Payment & Delivery Architecture
 - Modular payment gateway architecture.
 - Bangladesh-focused payment configuration for bKash, Nagad, Rocket, and SSLCommerz.
 - International payment gateway architecture for Stripe and PayPal.
@@ -56,7 +56,7 @@ The platform brings together authentic handmade products, artisan stories, regio
 
 *Payment and courier services require their respective credentials and provider configurations.*
 
-### 🎨 Visual Page Builder & CMS
+###  Visual Page Builder & CMS
 - Customizable homepage sections.
 - Visual page builder with reusable content blocks.
 - Dynamic page layouts.
@@ -65,7 +65,7 @@ The platform brings together authentic handmade products, artisan stories, regio
 - SEO metadata management.
 - Centralized design tokens and reusable components.
 
-### ⚙️ Enterprise Administration
+###  Enterprise Administration
 - Centralized admin dashboard.
 - Product and inventory management.
 - Order and payment verification.
@@ -77,7 +77,7 @@ The platform brings together authentic handmade products, artisan stories, regio
 - Store settings and configuration.
 - Activity logs and database backup management.
 
-### 📱 API-First Architecture
+###  API-First Architecture
 - Versioned REST API (`/api/v1`).
 - Laravel Sanctum authentication.
 - Guest and authenticated shopping sessions.
@@ -90,7 +90,7 @@ The platform brings together authentic handmade products, artisan stories, regio
 
 ---
 
-## 🧰 Technology Stack
+##  Technology Stack
 
 | Layer | Technology |
 |---|---|
@@ -165,7 +165,7 @@ Sorolata/
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 Follow these instructions to run Sorolata in your local development environment.
 
@@ -271,7 +271,7 @@ http://127.0.0.1:8000
 
 ---
 
-## 🔌 API Documentation
+##  API Documentation
 
 Sorolata provides a versioned REST API designed to support the storefront and future mobile or headless applications.
 
@@ -309,7 +309,7 @@ Authenticated API requests use Laravel Sanctum bearer tokens.
 
 ---
 
-## 🌐 Deployment
+##  Deployment
 
 Sorolata includes a deployment guide for Hostinger Cloud Web Hosting.
 
@@ -340,7 +340,7 @@ Before deployment:
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 Run the automated test suite using:
 
@@ -356,7 +356,7 @@ composer test
 
 ---
 
-## 📚 Additional Technical Documentation
+##  Additional Technical Documentation
 
 Detailed architecture and implementation specifications are available in the repository:
 
@@ -372,7 +372,7 @@ Detailed architecture and implementation specifications are available in the rep
 
 ---
 
-## 🛣️ Future Vision
+##  Future Vision
 
 Sorolata is designed with long-term extensibility in mind.
 
@@ -388,7 +388,7 @@ Potential future directions include:
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions, suggestions, and feedback are welcome.
 
@@ -402,7 +402,7 @@ If you would like to contribute:
 
 ---
 
-## 🔐 Security
+##  Security
 
 If you discover a security vulnerability, please avoid publishing sensitive exploit details in public issues.
 
@@ -412,17 +412,17 @@ Never commit API keys, passwords, payment credentials, or production environment
 
 ---
 
-## 📄 License
+##  License
 
 No project-specific open-source license has been declared in this repository. Please contact the project owner before redistributing or reusing the code.
 
 ---
 
-## 💚 Acknowledgment
+##  Acknowledgment
 
 Sorolata is built with the vision of celebrating Bangladesh's traditional craftsmanship, supporting local artisans, and connecting the country's cultural heritage with the digital world.
 
-**Made with ❤️ for Bangladesh and its living heritage.**
+
 
 <p align="center">
   <strong>SOROLATA — Where Heritage Meets the Future.</strong>
